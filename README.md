@@ -24,6 +24,8 @@ A calculadora só usa o login — os cálculos não são salvos no banco. Ao cri
 
 A tela de entrar tem dois lados. Num fica a **capa**, que é só deste sistema: o nome, um título, uma frase, dois celulares com telas de verdade e uma figura. No outro, o **cartão de entrar**, igual em todos os sistemas. O visual é o `frontend/css/login.css`, uma **cópia idêntica em todos**: o que mudar num, copie pros outros. Os textos ficam no `index.html` (`class="auth__intro capa"`), e as imagens, em `frontend/img/login/`: `juros-…` (`-1` é o celular da frente, `-2` o de trás, cada um no claro e no escuro, e `-figura`). Os celulares são fotos das telas: se uma delas mudar muito, troque o arquivo por uma foto nova, com o mesmo nome e o mesmo tamanho.
 
+No topo da página fica o botão **Acessar outros sistemas**, que leva para a página com todos os sistemas da Financial Experts (https://financialexperts.github.io/). Na tela estreita ele encurta para "Outros sistemas" e, depois de entrar, fica só o ícone. O visual dele é o `frontend/css/outros-sistemas.css`, também uma cópia idêntica em todos.
+
 Para o link de "esqueci a senha" e o login com o Google voltarem para a calculadora, o endereço onde ela está publicada precisa estar em **Supabase → Authentication → URL Configuration → Redirect URLs** (por isso o Google não funciona com o `index.html` aberto direto do computador, pelo `file://`). Além disso, o Google precisa estar ligado em **Authentication → Sign In / Providers → Google**, com o Client ID e o Client Secret de um cliente OAuth do Google Cloud (que tem que ter `https://xorqsuqjmvkyzgagdxfz.supabase.co/auth/v1/callback` em *URIs de redirecionamento autorizados*). Enquanto ele estiver desligado, o botão só avisa que o login com o Google ainda não está disponível.
 
 ## Estrutura
@@ -33,6 +35,7 @@ index.html                  página principal: carregando, login e as calculador
 frontend/
   css/styles.css            visual
   css/login.css             a tela de entrar (a mesma em todos os sistemas)
+  css/outros-sistemas.css   o botão Acessar outros sistemas (o mesmo em todos)
   img/login/                as imagens da capa da tela de entrar
   img/link-*.jpg            a imagem da prévia do link (WhatsApp)
   js/config.js              URL e chave do Supabase (mesmo projeto do Fluxo de Caixa)

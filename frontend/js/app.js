@@ -112,7 +112,7 @@
     if (i === null || inicial === null || pmt === null || anos === null) {
       ans.classList.add("is-empty");
       document.getElementById("c1-result").textContent = "R$ 0,00";
-      document.getElementById("c1-caption").textContent = "Preencha os campos ao lado para ver o resultado.";
+      document.getElementById("c1-caption").textContent = "Preencha os campos para ver o resultado.";
       ["c1-aportado", "c1-juros"].forEach(function (k) { document.getElementById(k).textContent = "—"; });
       Chart.draw(document.getElementById("c1-chart"), null);
       return;
@@ -157,7 +157,7 @@
     if (i === null || inicial === null || meta === null || anos === null) {
       ans.classList.add("is-empty");
       document.getElementById("c2-result").textContent = "R$ 0,00";
-      document.getElementById("c2-caption").textContent = "Preencha os campos ao lado para ver o resultado.";
+      document.getElementById("c2-caption").textContent = "Preencha os campos para ver o resultado.";
       ["c2-aportado", "c2-juros", "c2-ano"].forEach(function (k) { document.getElementById(k).textContent = "—"; });
       Chart.draw(document.getElementById("c2-chart"), null);
       return;
@@ -225,7 +225,7 @@
     }
 
     var n = Fi.months(anos);
-    var iB = 0.0087; // Opção B usa juros nominal fixo de 0,87% ao mês
+    var iB = 0.0087; // Opção B usa juros nominal fixo de 0,87% ao mês (o aviso está no index.html)
     var rendaB = Fi.incomeDepleting(p, iB, n);
 
     aB.classList.remove("is-empty");

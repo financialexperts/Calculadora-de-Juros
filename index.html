@@ -51,13 +51,24 @@
   <!-- ============ SEM CONEXÃO COM O SUPABASE ============ -->
   <section id="view-setup" class="panel" hidden>
     <div class="card setup-card">
-      <p class="card__kicker">Sem conexão</p>
-      <h2 class="card__title">Não foi possível carregar o login</h2>
-      <p class="card__sub" style="margin-top:10px">A calculadora precisa de internet para entrar na sua conta. Verifique a conexão e recarregue a página. Se o problema continuar, confira a URL e a chave do Supabase em <code>frontend/js/config.js</code>.</p>
+      <p class="card__kicker">Configuração pendente</p>
+      <h2 class="card__title">Falta ligar o Supabase</h2>
+      <p class="card__sub" style="margin-top:10px">A calculadora usa o mesmo login do Fluxo de Caixa. Abra <code>frontend/js/config.js</code> e cole a URL e a chave anônima do projeto Supabase. O passo a passo está no <code>README.md</code>.</p>
     </div>
   </section>
 
   <!-- ============ LOGIN / CRIAR CONTA ============ -->
+  <!-- sem conexão: o app não conseguiu falar com o servidor -->
+  <section id="view-offline" class="panel" hidden>
+    <div class="card setup-card" role="alert">
+      <p class="card__kicker">Sem conexão</p>
+      <h2 class="card__title" id="offline-title">Não deu para carregar o login</h2>
+      <p class="card__sub" id="offline-text" style="margin-top:10px">Confira a sua conexão com a internet e tente de novo.</p>
+      <div class="actions actions--1" style="margin-top:18px">
+        <button class="btn btn--primary glass" type="button" id="btn-retry">Tentar de novo</button>
+      </div>
+    </div>
+  </section>
   <section id="view-auth" class="panel auth" hidden>
     <div class="auth__intro">
       <h1>Planeje seu futuro com juros compostos.</h1>
@@ -262,7 +273,7 @@
           <div class="answer is-empty" id="c1-answer">
             <p class="answer__label">Patrimônio acumulado</p>
             <p class="answer__big" id="c1-result">R$ 0,00</p>
-            <p class="answer__caption" id="c1-caption">Preencha os dois campos ao lado para ver o resultado.</p>
+            <p class="answer__caption" id="c1-caption">Preencha os campos para ver o resultado.</p>
           </div>
           <div class="stats stats--2">
             <div class="stat">
@@ -359,7 +370,7 @@
           <div class="answer is-empty" id="c2-answer">
             <p class="answer__label">Você precisa poupar por mês</p>
             <p class="answer__big" id="c2-result">R$ 0,00</p>
-            <p class="answer__caption" id="c2-caption">Preencha os dois campos ao lado para ver o resultado.</p>
+            <p class="answer__caption" id="c2-caption">Preencha os campos para ver o resultado.</p>
           </div>
           <div class="stats">
             <div class="stat">
@@ -450,6 +461,7 @@
             <p class="answer__label">Gastar tudo no prazo</p>
             <p class="answer__big" id="c3b-result">R$ 0,00</p>
             <p class="answer__caption" id="c3b-caption">Preencha os dois campos para ver o resultado.</p>
+            <p class="answer__nota">Esta opção usa sempre <b>0,87% ao mês</b> (juros nominais, sem descontar a inflação), e não a taxa do alto da página.</p>
           </div>
         </div>
 
@@ -468,15 +480,15 @@
   </section>
 
   <footer>
-    <p><b>Sobre a taxa:</b> a simulação usa juros <i>reais</i>, ou seja, já descontada a inflação. Por isso todos os valores estão em poder de compra de hoje: R$ 1.000 daqui a 30 anos compram o mesmo que R$ 1.000 hoje.</p>
+    <p><b>Sobre a taxa:</b> a simulação usa juros <i>reais</i>, ou seja, já descontada a inflação. Por isso todos os valores estão em poder de compra de hoje: R$ 1.000 daqui a 30 anos compram o mesmo que R$ 1.000 hoje. A exceção é a Opção B de “Quanto posso gastar por mês?”, que usa juros <i>nominais</i> fixos de 0,87% ao mês.</p>
     <p>É um modelo de estudo: rentabilidade real varia, e isto não é recomendação de investimento.</p>
-    <p>Copyright © 2026 Financial Experts e Guilherme Rezende.</p>
+    <p>Copyright © 2026 Financial Experts.</p>
   </footer>
 
   </div>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
 <script src="backend/js/finance.js"></script>
 <script src="frontend/js/config.js"></script>
 <script src="frontend/js/supabaseClient.js"></script>
